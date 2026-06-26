@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>TerviLimp – Soluções em Limpeza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light only; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green-dark: #1B6B2F; --green-mid: #2E8B47; --green-light: #4CAF6A;
+    --green-bright: #5DC775; --green-pale: #E8F5EC; --green-ultra: #F0FAF3;
+    --navy: #0D2B45; --navy-mid: #163B5A; --yellow: #F5C518;
+    --white: #FFFFFF; --gray-50: #F8FAFB; --gray-200: #E2EAE5;
+    --text-body: #2C3E32; --text-light: #5A7060;
+    --radius: 16px; --radius-lg: 24px;
+    --shadow-sm: 0 2px 8px rgba(27,107,47,0.08);
+    --shadow-md: 0 8px 32px rgba(27,107,47,0.12);
+    --wpp: #25D366; --wpp-dark: #1DA851;
+  }
+  html { scroll-behavior: smooth; background: #fff; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #ffffff !important; color: #2C3E32 !important;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96) !important;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(27,107,47,0.08);
+    padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+    transition: box-shadow 0.3s;
+  }
+  .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .logo { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; text-decoration: none; }
+  .logo .l1 { color: #1B6B2F; } .logo .l2 { color: #F5C518; }
+  .nav-wpp {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--wpp); color: white; text-decoration: none;
+    padding: 10px 18px; border-radius: 50px; font-weight: 700; font-size: 14px;
+    transition: all 0.2s;
+  }
+  .nav-wpp:hover { background: var(--wpp-dark); transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    padding: 120px 24px 80px;
+    background: linear-gradient(160deg, #F0FAF3 0%, #ffffff 55%, #E8F5EC 100%) !important;
+    position: relative; overflow: hidden; min-height: 100vh;
+    display: flex; align-items: center;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(76,175,106,0.12) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #ffffff !important; border: 1.5px solid var(--green-light);
+    color: #1B6B2F !important; font-size: 13px; font-weight: 600;
+    padding: 8px 16px; border-radius: 50px; margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero h1 {
+    font-size: clamp(34px,8vw,60px); font-weight: 900;
+    line-height: 1.08; letter-spacing: -1.5px; color: #0D2B45 !important; margin-bottom: 24px;
+  }
+  .hero h1 .hl { color: #1B6B2F; position: relative; display: inline; }
+  .hero h1 .hl::after {
+    content: ''; position: absolute; bottom: 2px; left: 0; right: 0;
+    height: 4px; background: #F5C518; border-radius: 2px; opacity: 0.7;
+  }
+  .hero p { font-size: clamp(16px,2.5vw,18px); color: #5A7060 !important; line-height: 1.65; margin-bottom: 40px; max-width: 520px; }
+  .btn-wpp {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--wpp); color: white; text-decoration: none;
+    font-weight: 800; font-size: 17px; padding: 18px 32px; border-radius: 50px;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.35); transition: all 0.25s;
+    width: 100%; max-width: 420px;
+  }
+  .btn-wpp:hover { background: var(--wpp-dark); transform: translateY(-2px); }
+  .btn-wpp.sm { font-size: 15px; padding: 15px 28px; max-width: 360px; }
+  .hero-trust { display: flex; align-items: center; gap: 10px; margin-top: 32px; font-size: 13px; color: #5A7060 !important; }
+  .trust-dots { display: flex; gap: 4px; }
+  .trust-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); display: block; }
+
+  /* STATS */
+  .stats-bar { background: var(--navy); padding: 28px 24px; }
+  .stats-inner { display: flex; justify-content: space-around; max-width: 700px; margin: 0 auto; }
+  .stat { text-align: center; padding: 0 16px; position: relative; }
+  .stat + .stat::before { content: ''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: rgba(255,255,255,0.15); }
+  .stat-n { font-size: clamp(26px,5vw,40px); font-weight: 900; color: var(--green-bright); letter-spacing: -1px; line-height: 1; }
+  .stat-l { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 5px; font-weight: 500; }
+
+  /* SECTION */
+  .sec { padding: 80px 24px; }
+  .sec-in { max-width: 800px; margin: 0 auto; }
+  .bg-pale { background: #F0FAF3 !important; }
+  .bg-navy { background: var(--navy); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #1B6B2F; background: #E8F5EC; padding: 6px 14px; border-radius: 50px; margin-bottom: 20px;
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green-bright); display: block; }
+  .eyebrow-inv { color: var(--green-bright) !important; background: rgba(76,175,106,0.15) !important; }
+  .sec-title { font-size: clamp(28px,5vw,44px); font-weight: 900; color: #0D2B45 !important; letter-spacing: -1px; line-height: 1.1; margin-bottom: 14px; }
+  .sec-title-inv { color: white !important; }
+  .sec-sub { font-size: 16px; color: #5A7060 !important; line-height: 1.6; margin-bottom: 48px; }
+
+  /* CARDS */
+  .cards-2 { display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: #ffffff !important; border-radius: var(--radius-lg);
+    padding: 28px 24px; box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(27,107,47,0.07); transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .card-ico {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, #2E8B47, #1B6B2F);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 18px; font-weight: 800; color: #0D2B45 !important; margin-bottom: 8px; }
+  .card p { font-size: 15px; color: #5A7060 !important; line-height: 1.55; }
+
+  /* TARGET */
+  .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; }
+  .tcard {
+    background: #F8FAFB !important; border: 1.5px solid #E2EAE5;
+    border-radius: var(--radius); padding: 20px 14px; text-align: center; transition: all 0.25s;
+  }
+  .tcard:hover { border-color: var(--green-light); background: #F0FAF3 !important; transform: translateY(-2px); }
+  .tcard-ico { width: 46px; height: 46px; border-radius: 12px; background: #E8F5EC; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .tcard span { font-size: 13px; font-weight: 700; color: #0D2B45 !important; line-height: 1.3; }
+
+  /* CAT */
+  .cat-list { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
+  .ccard {
+    background: #ffffff !important; border-radius: var(--radius-lg);
+    padding: 20px 18px; display: flex; align-items: center; gap: 16px;
+    box-shadow: var(--shadow-sm); border: 1px solid rgba(27,107,47,0.07);
+    text-decoration: none; transition: all 0.25s;
+  }
+  .ccard:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+  .ccard-ico { width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; background: linear-gradient(135deg,#E8F5EC,#C5E8D0); display: flex; align-items: center; justify-content: center; }
+  .ccard-info { flex: 1; }
+  .ccard-info h4 { font-size: 15px; font-weight: 800; color: #0D2B45 !important; margin-bottom: 3px; }
+  .ccard-info p { font-size: 13px; color: #5A7060 !important; }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .step {
+    display: flex; gap: 18px; padding: 22px;
+    background: #F8FAFB !important; border-radius: var(--radius-lg);
+    border: 1px solid #E2EAE5; transition: all 0.25s;
+  }
+  .step:hover { border-color: var(--green-light); background: #F0FAF3 !important; }
+  .step-n {
+    width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%;
+    background: linear-gradient(135deg,#2E8B47,#1B6B2F);
+    color: white; font-size: 16px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-body h4 { font-size: 16px; font-weight: 800; color: #0D2B45 !important; margin-bottom: 6px; }
+  .step-body p { font-size: 14px; color: #5A7060 !important; line-height: 1.55; }
+  .step-ico { margin-bottom: 8px; color: var(--navy-mid); }
+  .cta-center { margin-top: 36px; display: flex; justify-content: center; }
+
+  /* REVIEWS */
+  .reviews { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .rcard { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 24px; transition: background 0.25s; }
+  .rcard:hover { background: rgba(255,255,255,0.1); }
+  .stars { display: flex; gap: 3px; margin-bottom: 14px; }
+  .stars svg { width: 17px; height: 17px; fill: #F5C518; }
+  .rtext { font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 16px; font-style: italic; }
+  .rdiv { height: 1px; background: rgba(255,255,255,0.1); margin-bottom: 14px; }
+  .rauthor strong { color: white; font-size: 14px; font-weight: 700; }
+  .rauthor span { color: var(--green-bright); font-size: 13px; display: block; margin-top: 2px; }
+  .sstats { margin-top: 40px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 32px 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .ss { text-align: center; position: relative; }
+  .ss + .ss::before { content: ''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: rgba(255,255,255,0.1); }
+  .ss-n { font-size: clamp(22px,5vw,36px); font-weight: 900; color: var(--green-bright); letter-spacing: -1px; }
+  .ss-l { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; font-weight: 500; }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+  .fi { border: 1.5px solid #E2EAE5; border-radius: var(--radius); overflow: hidden; background: #ffffff !important; transition: border-color 0.2s; }
+  .fi.open { border-color: var(--green-light); }
+  .fq { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px; background: none; border: none; cursor: pointer; text-align: left; gap: 14px; }
+  .fq span { font-size: 15px; font-weight: 700; color: #0D2B45 !important; flex: 1; }
+  .fchev { width: 22px; height: 22px; flex-shrink: 0; color: var(--green-dark); transition: transform 0.3s; }
+  .fi.open .fchev { transform: rotate(180deg); }
+  .fa { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 20px; }
+  .fi.open .fa { max-height: 200px; padding: 0 20px 18px; }
+  .fa p { font-size: 14px; color: #5A7060 !important; line-height: 1.65; }
+
+  /* FOOTER */
+  .footer { background: var(--navy); padding: 56px 24px 32px; }
+  .footer-in { max-width: 800px; margin: 0 auto; }
+  .flogo { font-size: 24px; font-weight: 900; display: block; margin-bottom: 10px; }
+  .flogo .l1 { color: var(--green-bright); } .flogo .l2 { color: #F5C518; }
+  .fdesc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.55; margin-bottom: 24px; max-width: 300px; }
+  .fsocials { display: flex; gap: 12px; margin-bottom: 40px; }
+  .fsoc-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); text-decoration: none; transition: all 0.2s; }
+  .fsoc-btn:hover { border-color: var(--green-bright); color: var(--green-bright); }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 32px; }
+  .fcol h4 { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+  .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .fcol li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.7); }
+  .fcol li a { color: inherit; text-decoration: none; }
+  .fcol li a:hover { color: white; }
+  .fbot { padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .ftrust { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .fti { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.5); }
+  .fbot p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* FAB */
+  .fab { position: fixed; bottom: 24px; right: 20px; z-index: 999; }
+  .fab a {
+    display: flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5), 0 2px 8px rgba(0,0,0,0.15);
+    transition: all 0.25s; text-decoration: none;
+  }
+  .fab a:hover { background: #1DA851; transform: scale(1.08); }
+
+  /* ANIMAÇÕES */
+  .fu { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fu.on { opacity: 1; transform: translateY(0); }
+  .fi2 { opacity: 0; transition: opacity 0.6s ease; }
+  .fi2.on { opacity: 1; }
+  .sc { opacity: 0; transform: scale(0.93); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .sc.on { opacity: 1; transform: scale(1); }
+  .stg > * { opacity: 0; transform: translateY(22px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .stg.on > *:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:0s; }
+  .stg.on > *:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:0.08s; }
+  .stg.on > *:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:0.16s; }
+  .stg.on > *:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:0.24s; }
+  .stg.on > *:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:0.32s; }
+  .stg.on > *:nth-child(6) { opacity:1; transform:translateY(0); transition-delay:0.40s; }
+  .stg.on > *:nth-child(7) { opacity:1; transform:translateY(0); transition-delay:0.48s; }
+  .stg.on > *:nth-child(8) { opacity:1; transform:translateY(0); transition-delay:0.56s; }
+
+  @media (prefers-reduced-motion: reduce) { .fu,.fi2,.sc,.stg>* { opacity:1 !important; transform:none !important; transition:none !important; } }
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #ffffff !important; color: #2C3E32 !important; }
+    .navbar { background: rgba(255,255,255,0.96) !important; }
+    .hero { background: linear-gradient(160deg,#F0FAF3 0%,#ffffff 55%,#E8F5EC 100%) !important; }
+    .card,.ccard,.fi,.step,.tcard { background: #ffffff !important; }
+    .bg-pale { background: #F0FAF3 !important; }
+    .tcard:hover { background: #F0FAF3 !important; }
+    .step:hover { background: #F0FAF3 !important; }
+  }
+
+  @media (min-width: 768px) {
+    .navbar { padding: 16px 48px; }
+    .hero { padding: 140px 48px 100px; min-height: auto; }
+    .sec { padding: 96px 48px; }
+    .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .target-grid { grid-template-columns: repeat(4,1fr); }
+    .cat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+    .step { flex-direction: column; gap: 10px; }
+    .reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fgrid { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="nav">
+  <a href="#" class="logo"><span class="l1">Tervi</span><span class="l2">Limp</span></a>
+  <a href="https://wa.me/551137561561?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." class="nav-wpp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.5l5.799-1.521A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.887 9.887 0 01-5.044-1.381l-.361-.214-3.742.981.999-3.649-.235-.374A9.862 9.862 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106S21.894 6.58 21.894 12 17.42 21.894 12 21.894z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge fi2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Fabricante em São Paulo
+    </div>
+    <h1 class="fu">Produtos de limpeza <span class="hl">direto da fábrica</span>, com preço de atacado para a sua empresa.</h1>
+    <p class="fu">Produtos de limpeza, descartáveis e utensílios — tudo num fornecedor só. Peça seu orçamento agora pelo WhatsApp e receba resposta rápida, sem complicação.</p>
+    <div class="fu">
+      <a href="https://wa.me/551137561561?text=Olá!%20Quero%20fazer%20um%20orçamento." class="btn-wpp">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.5l5.799-1.521A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.887 9.887 0 01-5.044-1.381l-.361-.214-3.742.981.999-3.649-.235-.374A9.862 9.862 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106S21.894 6.58 21.894 12 17.42 21.894 12 21.894z"/></svg>
+        Pedir orçamento agora
+      </a>
+    </div>
+    <div class="hero-trust fi2">
+      <div class="trust-dots"><span></span><span style="opacity:.6"></span><span style="opacity:.35"></span></div>
+      <span>+200 empresas já confiam na TerviLimp</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner stg">
+    <div class="stat"><div class="stat-n">+200</div><div class="stat-l">empresas atendidas</div></div>
+    <div class="stat"><div class="stat-n">+5 anos</div><div class="stat-l">de mercado</div></div>
+    <div class="stat"><div class="stat-n">+500</div><div class="stat-l">itens no catálogo</div></div>
+  </div>
+</div>
+
+<!-- DIFERENCIAIS -->
+<section class="sec bg-pale">
+  <div class="sec-in">
+    <div class="eyebrow fu">Diferenciais</div>
+    <h2 class="sec-title fu">Por que comprar da Tervilimp?</h2>
+    <div class="cards-2 stg">
+      <div class="card"><div class="card-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><h3>Preço de fábrica, de verdade.</h3><p>Somos fabricantes: você pula a revenda e paga menos comprando em volume.</p></div>
+      <div class="card"><div class="card-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><h3>Um fornecedor para tudo.</h3><p>Água sanitária, detergente, álcool, papel, copo, luva, rodo, lixeira... tudo numa compra só.</p></div>
+      <div class="card"><div class="card-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Entrega rápida.</h3><p>Sua empresa abastecida em 1 a 3 dias úteis. Sem burocracia, sem dor de cabeça.</p></div>
+      <div class="card"><div class="card-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>Atendimento que ajuda.</h3><p>A gente monta o pedido com você e indica o produto certo para cada necessidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="sec">
+  <div class="sec-in">
+    <div class="eyebrow fu">Para quem é</div>
+    <h2 class="sec-title fu">Atendemos quem não pode parar de limpar.</h2>
+    <p class="sec-sub fu">Da sua casa ao seu negócio — fornecemos para:</p>
+    <div class="target-grid stg">
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M9 3v18M15 3v18M2 9h20M2 15h20"/></svg></div><span>Condomínios</span></div>
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><span>Restaurantes e cozinhas industriais</span></div>
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><span>Hotéis e pousadas</span></div>
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span>Clínicas e saúde</span></div>
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><span>Escolas e creches</span></div>
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><span>Indústrias e galpões</span></div>
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><span>Empresas de limpeza e facilities</span></div>
+      <div class="tcard"><div class="tcard-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><span>Petshops e canis</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="sec bg-pale">
+  <div class="sec-in">
+    <div class="eyebrow fu">Categorias</div>
+    <h2 class="sec-title fu">O que você precisa, a gente fabrica e entrega.</h2>
+    <div class="cat-list stg">
+      <a class="ccard" href="https://wa.me/551137561561?text=Olá!%20Quero%20orçamento%20de%20Água%20Sanitária%20e%20Cloro."><div class="ccard-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><div class="ccard-info"><h4>Água sanitária e cloro</h4><p>Desinfecção de ambientes e superfícies</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="ccard" href="https://wa.me/551137561561?text=Olá!%20Quero%20orçamento%20de%20Álcool%20e%20Desinfetantes."><div class="ccard-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg></div><div class="ccard-info"><h4>Álcool e desinfetantes</h4><p>Higienização e antissepsia</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="ccard" href="https://wa.me/551137561561?text=Olá!%20Quero%20orçamento%20de%20Sabões%20e%20Amaciantes."><div class="ccard-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></div><div class="ccard-info"><h4>Sabões e amaciantes</h4><p>Lavagem de roupas e superfícies</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="ccard" href="https://wa.me/551137561561?text=Olá!%20Quero%20orçamento%20de%20Papel%20e%20Descartáveis."><div class="ccard-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="ccard-info"><h4>Papel e descartáveis</h4><p>Papel higiênico, copos, luvas e mais</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="ccard" href="https://wa.me/551137561561?text=Olá!%20Quero%20orçamento%20de%20Utensílios%20e%20Acessórios."><div class="ccard-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><div class="ccard-info"><h4>Utensílios e acessórios</h4><p>Rodo, vassoura, pá, lixeira e muito mais</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a class="ccard" href="https://wa.me/551137561561?text=Olá!%20Quero%20o%20catálogo%20completo%20da%20TerviLimp."><div class="ccard-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><div class="ccard-info"><h4>Ver catálogo completo</h4><p>+500 itens disponíveis para sua empresa</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6B2F" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec">
+  <div class="sec-in">
+    <div class="eyebrow fu">Como funciona</div>
+    <h2 class="sec-title fu">Pedir é simples assim:</h2>
+    <div class="steps stg">
+      <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h4>Você chama no WhatsApp</h4><p>Diz o que precisa e a quantidade — a gente responde na hora.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h4>A gente monta o orçamento</h4><p>Com os melhores preços e as opções certas para o seu negócio.</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#163B5A" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h4>Confirmou? A gente entrega.</h4><p>Sem burocracia. Em 1 a 3 dias úteis com nota fiscal.</p></div></div>
+    </div>
+    <div class="cta-center fu">
+      <a href="https://wa.me/551137561561?text=Olá!%20Quero%20começar%20meu%20orçamento." class="btn-wpp sm">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.5l5.799-1.521A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.887 9.887 0 01-5.044-1.381l-.361-.214-3.742.981.999-3.649-.235-.374A9.862 9.862 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106S21.894 6.58 21.894 12 17.42 21.894 12 21.894z"/></svg>
+        Começar meu orçamento
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL -->
+<section class="sec bg-navy">
+  <div class="sec-in">
+    <div class="eyebrow eyebrow-inv fu">Prova social</div>
+    <h2 class="sec-title sec-title-inv fu">Empresas que já compram com a gente.</h2>
+    <div class="reviews stg">
+      <div class="rcard"><div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="rtext">"Precisava de um fornecedor confiável para o condomínio. Desde que comecei com a Tervilimp, nunca mais faltou produto e o preço é muito melhor."</p><div class="rdiv"></div><div class="rauthor"><strong>Marcos A.</strong><span>Síndico – Condomínio Parque Verde</span></div></div>
+      <div class="rcard"><div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="rtext">"Atendimento no WhatsApp super rápido. Pedido na segunda, entrega na quarta. Perfeito para nossa cozinha industrial que não pode parar."</p><div class="rdiv"></div><div class="rauthor"><strong>Juliana F.</strong><span>Gerente – Restaurante Sabor da Terra</span></div></div>
+      <div class="rcard"><div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="rtext">"Centralizamos toda a compra de limpeza e descartáveis na Tervilimp. Uma nota só, um contato só. Reduzimos o custo em quase 30%."</p><div class="rdiv"></div><div class="rauthor"><strong>Ricardo S.</strong><span>Diretor – Indústria Metalúrgica SP</span></div></div>
+      <div class="rcard"><div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="rtext">"Atendimento humano de verdade. Me ajudaram a escolher os produtos certos para a clínica e o prazo foi exatamente o combinado."</p><div class="rdiv"></div><div class="rauthor"><strong>Dra. Camila T.</strong><span>Administradora – Clínica Saúde &amp; Vida</span></div></div>
+    </div>
+    <div class="sstats sc">
+      <div class="ss"><div class="ss-n">+200</div><div class="ss-l">empresas atendidas</div></div>
+      <div class="ss"><div class="ss-n">+5 anos</div><div class="ss-l">de mercado</div></div>
+      <div class="ss"><div class="ss-n">+500</div><div class="ss-l">itens no catálogo</div></div>
+    </div>
+    <div class="cta-center fu">
+      <a href="https://wa.me/551137561561?text=Olá!%20Quero%20ser%20o%20próximo%20cliente." class="btn-wpp sm">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.5l5.799-1.521A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.887 9.887 0 01-5.044-1.381l-.361-.214-3.742.981.999-3.649-.235-.374A9.862 9.862 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106S21.894 6.58 21.894 12 17.42 21.894 12 21.894z"/></svg>
+        Quero ser o próximo cliente
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="sec-in">
+    <div class="eyebrow fu">Dúvidas</div>
+    <h2 class="sec-title fu">Perguntas frequentes</h2>
+    <div class="faq-list stg">
+      <div class="fi"><button class="fq" onclick="faq(this)"><span>Tem pedido mínimo?</span><svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fa"><p>Atendemos pedidos para empresas e também vendas em quantidade. Fale com a gente pelo WhatsApp e montamos o melhor formato pra você.</p></div></div>
+      <div class="fi"><button class="fq" onclick="faq(this)"><span>Vocês entregam onde?</span><svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fa"><p>Entregamos em São Paulo e região metropolitana. Para outras regiões, combinamos as condições pelo WhatsApp.</p></div></div>
+      <div class="fi"><button class="fq" onclick="faq(this)"><span>Qual o prazo de entrega?</span><svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fa"><p>Em média de 1 a 3 dias úteis após a confirmação do pedido. Tem urgência? Fala com a gente que damos um jeito.</p></div></div>
+      <div class="fi"><button class="fq" onclick="faq(this)"><span>Quais as formas de pagamento?</span><svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fa"><p>Aceitamos Pix, boleto bancário e cartão. Condições de parcelamento disponíveis para clientes recorrentes. Consulte via WhatsApp.</p></div></div>
+      <div class="fi"><button class="fq" onclick="faq(this)"><span>Emitem nota fiscal?</span><svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fa"><p>Sim! Emitimos nota fiscal em todo pedido. CNPJ: 65.482.436/0001-00.</p></div></div>
+      <div class="fi"><button class="fq" onclick="faq(this)"><span>Atendem pessoa física?</span><svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fa"><p>Sim! Vendemos para empresas e também para quem quer comprar em quantidade para casa ou condomínio.</p></div></div>
+      <div class="fi"><button class="fq" onclick="faq(this)"><span>Como recebo a tabela de preços?</span><svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fa"><p>É só chamar no WhatsApp e pedir! Enviamos a tabela completa com todos os produtos e preços na hora.</p></div></div>
+    </div>
+    <div class="cta-center fu">
+      <a href="https://wa.me/551137561561?text=Olá!%20Quero%20a%20tabela%20de%20preços." class="btn-wpp sm">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.5l5.799-1.521A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.887 9.887 0 01-5.044-1.381l-.361-.214-3.742.981.999-3.649-.235-.374A9.862 9.862 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106S21.894 6.58 21.894 12 17.42 21.894 12 21.894z"/></svg>
+        Quero a tabela de preços
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-in">
+    <span class="flogo"><span class="l1">Tervi</span><span class="l2">Limp</span></span>
+    <p class="fdesc">Fábrica e distribuidora de produtos de limpeza, descartáveis e utensílios em São Paulo.</p>
+    <div class="fsocials">
+      <a href="#" class="fsoc-btn" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" class="fsoc-btn" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+    </div>
+    <div class="fgrid">
+      <div class="fcol">
+        <h4>Contato</h4>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg><a href="tel:+551137561561">(11) 3756-1561</a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="#5DC775"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.5l5.799-1.521A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.887 9.887 0 01-5.044-1.381l-.361-.214-3.742.981.999-3.649-.235-.374A9.862 9.862 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106S21.894 6.58 21.894 12 17.42 21.894 12 21.894z"/></svg><a href="https://wa.me/551137561561">WhatsApp (11) 3756-1561</a></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:Tervlimp@gmail.com">Tervlimp@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Empresa</h4>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>CNPJ: 65.482.436/0001-00</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Site seguro · SSL</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Nota fiscal em todo pedido</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <div class="ftrust">
+        <div class="fti"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Site seguro</div>
+        <div class="fti"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Nota fiscal garantida</div>
+        <div class="fti"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5DC775" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Entrega rápida</div>
+      </div>
+      <p>&copy; 2025 TerviLimp – Soluções em Limpeza. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB WhatsApp -->
+<div class="fab">
+  <a href="https://wa.me/551137561561?text=Olá!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20orçamento.">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.847L.057 23.5l5.799-1.521A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894a9.887 9.887 0 01-5.044-1.381l-.361-.214-3.742.981.999-3.649-.235-.374A9.862 9.862 0 012.106 12C2.106 6.58 6.58 2.106 12 2.106S21.894 6.58 21.894 12 17.42 21.894 12 21.894z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){ nav.classList.toggle('scrolled',window.scrollY>20); },{passive:true});
+})();
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.fu,.fi2,.sc,.stg').forEach(function(el){ el.classList.add('on'); });
+    return;
+  }
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fu,.fi2,.sc,.stg').forEach(function(el){ obs.observe(el); });
+})();
+function faq(btn){
+  var item=btn.parentElement;
+  var open=item.classList.contains('open');
+  document.querySelectorAll('.fi.open').forEach(function(i){ i.classList.remove('open'); });
+  if(!open) item.classList.add('open');
+}
+</script>
+</body>
+</html>
